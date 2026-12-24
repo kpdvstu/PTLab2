@@ -1,0 +1,8 @@
+<ol class="tiers">
+    {% for tier in tiers %}
+    <li{% if discount >= tier.percent %} class="reached"{% endif %}>
+        <strong>{{ tier.percent }}%</strong>
+        <span>от {{ tier.purchases }} покупок</span>
+    </li>
+    {% endfor %}
+</ol>

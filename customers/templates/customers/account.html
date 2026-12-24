@@ -1,0 +1,39 @@
+{% extends 'shop/base.html' %}
+{% block title %}Мои покупки{% endblock %}
+{% block content %}
+{% with discount=user.discount %}
+<section class="intro">
+    <div>
+        <h1>{{ user.first_name|default:user.username }}, ваша скидка — {{ discount }}%</h1>
+        <p>Совершено покупок: {{ count }}.
+            {% if upcoming %}До скидки {{ upcoming.percent }}% осталось покупок: {{ left }}.
+            {% else %}Это максимальная скидка.{% endif %}</p>
+    </div>
+    {% include 'shop/tiers.html' %}
+</section>
+{% endwith %}
+
+{% if purchases %}
+<div class="scroll">
+<table>
+    <thead>
+        <tr><th>Дата</th><th>Товар</th><th>Адрес</th><th>Цена</th><th>Скидка</th><th>Оплачено</th></tr>
+    </thead>
+    <tbody>
+        {% for purchase in purchases %}
+        <tr>
+            <td>{{ purchase.date|date:'d.m.Y H:i' }}</td>
+            <td>{{ purchase.product }}</td>
+            <td>{{ purchase.address }}</td>
+            <td>{{ purchase.full_price }} ₽</td>
+            <td>{{ purchase.discount }}%</td>
+            <td>{{ purchase.paid }} ₽</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<p>Покупок пока нет. <a href="{% url 'catalog' %}">Перейти в каталог</a></p>
+{% endif %}
+{% endblock %}
