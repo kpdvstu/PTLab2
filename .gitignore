@@ -1,3 +1,14 @@
+.venv/
+venv/
 __pycache__/
-.DS_Store
+*.py[cod]
+.coverage
+htmlcov/
+/staticfiles/
+db.sqlite3
 .env
+.env.*
+.vercel/
+.vscode/
+.idea/
+.DS_Store
