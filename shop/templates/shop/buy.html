@@ -1,0 +1,20 @@
+{% extends 'shop/base.html' %}
+{% load prices %}
+{% block title %}Покупка{% endblock %}
+{% block content %}
+{% with discount=user.discount %}
+<section class="narrow">
+    <h1>{{ product.name }}</h1>
+    <dl class="bill">
+        <dt>Цена</dt><dd>{{ product.price }} ₽</dd>
+        <dt>Ваша скидка</dt><dd>{{ discount }}%</dd>
+        <dt>К оплате</dt><dd><strong>{{ product.price|with_discount:discount }} ₽</strong></dd>
+    </dl>
+    <form method="post">{% csrf_token %}
+        {{ form.as_p }}
+        <button class="button">Подтвердить покупку</button>
+    </form>
+    <p><a href="{% url 'catalog' %}">Вернуться в каталог</a></p>
+</section>
+{% endwith %}
+{% endblock %}

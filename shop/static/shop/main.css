@@ -1,0 +1,148 @@
+:root {
+    --ink: #20302c;
+    --muted: #5d6f69;
+    --line: #d5dfda;
+    --paper: #f4f8f6;
+    --accent: #0b6b57;
+    --mark: #ffd75e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 16px/1.5 "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+a, .link { color: var(--accent); }
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--mark);
+    outline-offset: 2px;
+}
+
+.top, main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.top, .top nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+}
+
+.top { justify-content: space-between; }
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.link {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; }
+
+.notice { padding: 12px 16px; background: var(--mark); border-radius: 6px; }
+
+.intro {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px 32px;
+    margin-bottom: 24px;
+}
+
+.intro > div { flex: 1 1 320px; }
+
+/* Лестница скидок: каждая ступень выше предыдущей. */
+.tiers {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tiers li {
+    width: 110px;
+    padding: 8px 10px;
+    background: #e2ebe7;
+    border-radius: 6px 6px 0 0;
+}
+
+.tiers li:nth-child(2) { padding-bottom: 24px; }
+.tiers li:nth-child(3) { padding-bottom: 40px; }
+.tiers .reached { background: var(--mark); }
+.tiers strong { display: block; font-size: 20px; }
+.tiers span { font-size: 13px; white-space: nowrap; }
+
+.sections { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
+.sections [aria-current] { color: var(--ink); font-weight: 600; text-decoration: none; }
+
+.goods { margin: 0; padding: 0; list-style: none; background: #fff; border-radius: 6px; }
+
+.goods li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.goods li:last-child { border-bottom: 0; }
+.goods .name { flex: 1; }
+.goods small { display: block; color: var(--muted); }
+.price { font-weight: 600; text-align: right; }
+.price s { margin-right: 6px; color: var(--muted); font-weight: 400; }
+
+.button {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 6px;
+    color: #fff;
+    background: var(--accent);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover { background: #084f40; }
+
+.narrow { max-width: 480px; }
+.narrow label { display: block; font-weight: 600; }
+
+.narrow input:not([type=hidden]) {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #83958e;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.helptext { color: var(--muted); font-size: 14px; }
+.errorlist { margin: 0; padding: 0; color: #a3261b; list-style: none; }
+
+.bill { display: grid; grid-template-columns: auto 1fr; gap: 4px 24px; }
+.bill dd { margin: 0; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+
+@media (max-width: 480px) {
+    .price s { display: block; margin: 0; }
+}

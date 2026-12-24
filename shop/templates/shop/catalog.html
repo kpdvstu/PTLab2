@@ -1,0 +1,45 @@
+{% extends 'shop/base.html' %}
+{% load prices %}
+{% block content %}
+{% with discount=user.discount|default:0 %}
+<section class="intro">
+    <div>
+        <h1>Товары для быта</h1>
+        {% if not user.is_authenticated %}
+        <p>Каждая покупка приближает постоянную скидку.
+            <a href="{% url 'register' %}">Зарегистрируйтесь</a>, чтобы покупки учитывались.</p>
+        {% elif discount %}
+        <p>Ваша скидка {{ discount }}% уже учтена в ценах.</p>
+        {% else %}
+        <p>Скидка появится после {{ tiers.0.purchases }} покупок любых товаров.</p>
+        {% endif %}
+    </div>
+    {% include 'shop/tiers.html' %}
+</section>
+
+<nav class="sections" aria-label="Разделы каталога">
+    <a href="{% url 'catalog' %}"{% if not current_category %} aria-current="page"{% endif %}>Все</a>
+    {% for value, label in categories %}
+    <a href="?category={{ value }}"{% if value == current_category %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+</nav>
+
+<ul class="goods">
+    {% for product in products %}
+    <li>
+        <div class="name">
+            {{ product.name }}
+            <small>{{ product.get_category_display }}</small>
+        </div>
+        <div class="price">
+            {% if discount %}<s>{{ product.price }} ₽</s>{% endif %}
+            {{ product.price|with_discount:discount }} ₽
+        </div>
+        <a class="button" href="{% url 'buy' product.pk %}" aria-label="Купить: {{ product.name }}">Купить</a>
+    </li>
+    {% empty %}
+    <li>В этом разделе пока нет товаров.</li>
+    {% endfor %}
+</ul>
+{% endwith %}
+{% endblock %}

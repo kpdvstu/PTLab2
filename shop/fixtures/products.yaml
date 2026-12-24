@@ -1,15 +1,72 @@
 - model: shop.product
   pk: 1
   fields:
-    name: Стол
-    price: 2000
+    name: Швабра с отжимом
+    category: cleaning
+    price: 1490
 - model: shop.product
   pk: 2
   fields:
-    name: Стул
-    price: 1000
+    name: Набор салфеток из микрофибры
+    category: cleaning
+    price: 350
 - model: shop.product
   pk: 3
   fields:
-    name: Табурет
-    price: 500
+    name: Средство для мытья пола, 1 л
+    category: cleaning
+    price: 275
+- model: shop.product
+  pk: 4
+  fields:
+    name: Ведро с крышкой, 10 л
+    category: cleaning
+    price: 420
+- model: shop.product
+  pk: 5
+  fields:
+    name: Стиральный порошок, 3 кг
+    category: laundry
+    price: 690
+- model: shop.product
+  pk: 6
+  fields:
+    name: Сушилка для белья
+    category: laundry
+    price: 1850
+- model: shop.product
+  pk: 7
+  fields:
+    name: Гладильная доска
+    category: laundry
+    price: 2990
+- model: shop.product
+  pk: 8
+  fields:
+    name: Набор контейнеров для еды
+    category: kitchen
+    price: 780
+- model: shop.product
+  pk: 9
+  fields:
+    name: Сковорода с крышкой, 26 см
+    category: kitchen
+    price: 2150
+- model: shop.product
+  pk: 10
+  fields:
+    name: Губки для посуды, 10 шт.
+    category: kitchen
+    price: 119
+- model: shop.product
+  pk: 11
+  fields:
+    name: Коробка для хранения, 30 л
+    category: storage
+    price: 640
+- model: shop.product
+  pk: 12
+  fields:
+    name: Вакуумные пакеты, 5 шт.
+    category: storage
+    price: 455
